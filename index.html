@@ -16,6 +16,10 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
     <!-- Math.js for symbolic derivatives and expression evaluation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js" defer integrity="sha384-2NnkIgIitZUPvVF20yEtYm3encP/kCjZ8nxchj4j7cbqmRi9jaVLYz/Pwn/ZgWQ6" crossorigin="anonymous"></script>
+    <!-- KaTeX: renderiza las formulas $...$ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <!-- Google Fonts -->
@@ -34,9 +38,12 @@
         <div id="labels-container" class="absolute inset-0 pointer-events-none overflow-hidden">
             <div id="lbl-p" class="label-3d bg-white/90 text-slate-900 border border-white">P(u,v)</div>
             <div id="lbl-r" class="label-3d bg-amber-500/90 text-slate-950 border border-amber-300">r: [0.00, 0.00, 0.00]</div>
-            <div id="lbl-ru" class="label-3d bg-rose-500/95 text-white border border-rose-300">r_u: [0.00, 0.00, 0.00]</div>
+            <div id="lbl-ru" class="label-3d bg-rose-400 text-slate-950 border border-rose-200">r_u: [0.00, 0.00, 0.00]</div>
             <div id="lbl-rv" class="label-3d bg-cyan-500/95 text-slate-950 border border-cyan-200">r_v: [0.00, 0.00, 0.00]</div>
             <div id="lbl-n" class="label-3d bg-emerald-500/95 text-slate-950 border border-emerald-200">n = r_u × r_v: [0.00, 0.00, 0.00]</div>
+            <div id="lbl-ax" class="label-3d label-axis text-red-300 border border-red-400/60 bg-slate-950/80">X</div>
+            <div id="lbl-ay" class="label-3d label-axis text-green-300 border border-green-400/60 bg-slate-950/80">Y</div>
+            <div id="lbl-az" class="label-3d label-axis text-blue-300 border border-blue-400/60 bg-slate-950/80">Z</div>
         </div>
 
         <!-- Top Left Overlay: Title & Active Preset Badge -->
@@ -89,6 +96,7 @@
                     <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
                     <span class="text-slate-200 font-medium">$\vec{n} = \vec{r}_u \times \vec{r}_v$ Normal</span>
                 </div>
+                <div id="scale-info" class="mono text-slate-300 border-l border-slate-600 pl-3">Escala: 1 cuadro = 1 u</div>
             </div>
 
             <!-- Quick Camera Views & Manual/Auto Rotation Bar -->

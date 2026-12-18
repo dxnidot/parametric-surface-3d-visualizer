@@ -375,7 +375,10 @@ const labelWorldPositions = {
     r: new THREE.Vector3(),
     ru: new THREE.Vector3(),
     rv: new THREE.Vector3(),
-    n: new THREE.Vector3()
+    n: new THREE.Vector3(),
+    ax: new THREE.Vector3(),
+    ay: new THREE.Vector3(),
+    az: new THREE.Vector3()
 };
 
 function initThreeScene() {
@@ -431,15 +434,15 @@ function initThreeScene() {
 }
 
 function buildAxesAndGrid() {
-    const grid = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+    const grid = new THREE.GridHelper(16, 16, 0x64748b, 0x334155);
     grid.rotation.x = Math.PI / 2; // Align grid to XY plane
     scene.add(grid);
 
     // X (Red-ish), Y (Green-ish), Z (Blue-ish) Reference Axes
     const axesLen = 8.5;
-    const matX = new THREE.LineBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.55 });
-    const matY = new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.55 });
-    const matZ = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.65 });
+    const matX = new THREE.LineBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.9 });
+    const matY = new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.9 });
+    const matZ = new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.9 });
 
     const geomX = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-axesLen,0,0), new THREE.Vector3(axesLen,0,0)]);
     const geomY = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-axesLen,0), new THREE.Vector3(0,axesLen,0)]);
@@ -448,6 +451,11 @@ function buildAxesAndGrid() {
     scene.add(new THREE.Line(geomX, matX));
     scene.add(new THREE.Line(geomY, matY));
     scene.add(new THREE.Line(geomZ, matZ));
+
+    // Etiquetas X, Y, Z en el extremo positivo de cada eje
+    labelWorldPositions.ax.set(axesLen + 0.7, 0, 0);
+    labelWorldPositions.ay.set(0, axesLen + 0.7, 0);
+    labelWorldPositions.az.set(0, 0, axesLen + 0.7);
 }
 
 /***********************************************************************
@@ -486,6 +494,8 @@ function rebuildSurfaceGeometry() {
     // Target visual radius around 5.5 units so camera always has a great view
     state.surfaceScaleFactor = 5.5 / maxCoord;
     const scale = state.surfaceScaleFactor;
+    // Un cuadro de la cuadricula = 1/scale unidades reales
+    document.getElementById('scale-info').textContent = `Escala: 1 cuadro = ${(1 / scale).toPrecision(2)} u`;
 
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(rawPoints.length * 3);
@@ -764,7 +774,10 @@ function updateFloatingLabels() {
         { id: 'lbl-r',  pos: labelWorldPositions.r,  show: state.showLabels && state.showVecR },
         { id: 'lbl-ru', pos: labelWorldPositions.ru, show: state.showLabels && state.showTangents },
         { id: 'lbl-rv', pos: labelWorldPositions.rv, show: state.showLabels && state.showTangents },
-        { id: 'lbl-n',  pos: labelWorldPositions.n,  show: state.showLabels && state.showNormal }
+        { id: 'lbl-n',  pos: labelWorldPositions.n,  show: state.showLabels && state.showNormal },
+        { id: 'lbl-ax', pos: labelWorldPositions.ax, show: state.showLabels },
+        { id: 'lbl-ay', pos: labelWorldPositions.ay, show: state.showLabels },
+        { id: 'lbl-az', pos: labelWorldPositions.az, show: state.showLabels }
     ];
 
     map.forEach(item => {
@@ -1119,6 +1132,13 @@ function setupUIEvents() {
 
 // Start Application on Window Load (Static Mode by default)
 window.onload = function () {
+    // Renderiza las formulas $...$ del HTML estatico (KaTeX; si el CDN falla se ve el texto plano)
+    if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+            delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+            ignoredTags: ['script', 'style', 'textarea', 'pre', 'code']
+        });
+    }
     compileCurrentExpressions();
     initThreeScene();
     setupUIEvents();
