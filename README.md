@@ -43,6 +43,12 @@ No requiere instalación de dependencias ni servidores complejos (sitio estátic
 
 ---
 
+## 🎓 Guía de Uso en Clase
+
+Pasos para el profesor y los alumnos, controles y solución de problemas: [docs/GUIA_DE_USO.md](docs/GUIA_DE_USO.md).
+
+---
+
 ## 📐 Fundamento Matemático
 
 Dada una superficie parametrizada por:
